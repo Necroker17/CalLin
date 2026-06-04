@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linda G. Trader · Cronograma 6 Semanas Pre-Lanzamiento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:   #0A0A0A;
+  --dark:    #111111;
+  --card:    #1A1A1A;
+  --card2:   #222222;
+  --border:  rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --green:   #4AE54A;
+  --gdim:    rgba(74,229,74,0.11);
+  --text:    #FFFFFF;
+  --muted:   rgba(255,255,255,0.48);
+  --subtle:  rgba(255,255,255,0.22);
+  --red:     #FF4D4D;
+  --amber:   #F5A623;
+  --blue:    #4A9EE5;
+  --purple:  #9B7FE5;
+  --bebas:   'Bebas Neue', sans-serif;
+  --dm:      'DM Sans', sans-serif;
+}
+
+html, body {
+  width:100%; height:100%;
+  background: var(--black);
+  color: var(--text);
+  font-family: var(--dm);
+  overflow: hidden;
+}
+
+/* ── DECK / SLIDES ── */
+.deck { width:100vw; height:100vh; position:relative; }
+
+.slide {
+  position:absolute; inset:0;
+  display:flex; flex-direction:column;
+  justify-content:center; align-items:flex-start;
+  padding: 56px 72px;
+  opacity:0; pointer-events:none;
+  transform:translateY(20px);
+  transition: opacity .4s ease, transform .4s ease;
+  overflow: hidden;
+}
+.slide.active { opacity:1; pointer-events:all; transform:translateY(0); }
+.slide.exit   { opacity:0; transform:translateY(-16px); }
+
+/* ── FIXED UI ── */
+.progress {
+  position:fixed; top:0; left:0; height:2px;
+  background: var(--green); transition:width .4s ease; z-index:200;
+}
+.logo-fixed {
+  position:fixed; top:28px; left:44px;
+  display:flex; align-items:center; gap:9px; z-index:100;
+}
+.logo-mark {
+  width:26px; height:26px; background:var(--green);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--bebas); font-size:15px; color:var(--black);
+}
+.logo-text { font-family:var(--bebas); font-size:15px; letter-spacing:.12em; color:var(--muted); }
+.slide-index {
+  position:fixed; top:28px; right:44px;
+  font-size:11px; letter-spacing:.1em; color:var(--subtle); z-index:100;
+}
+.nav {
+  position:fixed; bottom:32px; right:44px;
+  display:flex; align-items:center; gap:12px; z-index:100;
+}
+.nav-btn {
+  width:38px; height:38px; border-radius:50%;
+  border:1px solid var(--border2); background:var(--card);
+  color:var(--muted); font-size:15px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .2s;
+}
+.nav-btn:hover { border-color:var(--green); color:var(--green); }
+.nav-counter { font-size:11px; color:var(--subtle); letter-spacing:.08em; min-width:40px; text-align:center; }
+
+/* ── TYPOGRAPHY ── */
+.eyebrow {
+  font-size:11px; font-weight:500; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--green);
+  margin-bottom:14px; display:flex; align-items:center; gap:10px;
+}
+.eyebrow::before {
+  content:''; display:block; width:24px; height:1px;
+  background:var(--green); flex-shrink:0;
+}
+.headline {
+  font-family:var(--bebas);
+  font-size: clamp(50px,6.5vw,88px);
+  line-height:.92; letter-spacing:.02em;
+  color:var(--text); margin-bottom:24px;
+}
+.headline .accent { color:var(--green); }
+.headline-sm {
+  font-family:var(--bebas);
+  font-size: clamp(32px,4vw,58px);
+  line-height:.95; letter-spacing:.02em;
+  color:var(--text); margin-bottom:18px;
+}
+.body-text {
+  font-size:14px; font-weight:300; line-height:1.7;
+  color:var(--muted); max-width:560px;
+}
+.body-text strong { color:var(--text); font-weight:500; }
+
+/* ── CARDS ── */
+.card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:3px; padding:16px 20px;
+}
+.card-green {
+  background:var(--gdim);
+  border:1px solid rgba(74,229,74,0.18);
+  border-radius:3px; padding:16px 20px;
+}
+.card-title {
+  font-size:10px; font-weight:600; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--green); margin-bottom:7px;
+}
+.card-body { font-size:12px; font-weight:300; color:var(--muted); line-height:1.6; }
+.card-body strong { color:var(--text); font-weight:500; }
+
+/* ── WEEK BADGE ── */
+.week-badge {
+  display:inline-flex; align-items:center; gap:7px;
+  font-family:var(--bebas); font-size:13px; letter-spacing:.1em;
+  padding:4px 12px 4px 10px;
+  border:1px solid var(--border2);
+  border-radius:2px; margin-bottom:18px;
+  color:var(--muted);
+}
+.week-badge .num {
+  font-size:20px; line-height:1;
+  color:var(--green);
+}
+
+/* ── PHASE LABEL ── */
+.phase-pill {
+  display:inline-block; font-size:10px; font-weight:600;
+  letter-spacing:.1em; text-transform:uppercase;
+  padding:3px 10px; border-radius:2px; margin-bottom:16px;
+}
+.phase-seed  { background:rgba(74,229,74,0.1);  border:1px solid rgba(74,229,74,0.25);  color:var(--green); }
+.phase-heat  { background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.25); color:var(--amber); }
+.phase-fire  { background:rgba(255,77,77,0.1);  border:1px solid rgba(255,77,77,0.25);  color:var(--red);   }
+
+/* ── DAILY ROW ── */
+.day-grid {
+  display:grid;
+  grid-template-columns: 72px 100px 1fr 86px;
+  gap:0; width:100%;
+}
+.day-head {
+  padding:7px 10px;
+  background:var(--card2); border:1px solid var(--border);
+  font-size:9px; font-weight:600; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--subtle);
+}
+.day-head:first-child { border-radius:3px 0 0 0; }
+.day-head:last-child  { border-radius:0 3px 0 0; }
+.day-cell {
+  padding:8px 10px; border:1px solid var(--border); border-top:none;
+  font-size:11px; color:var(--muted); line-height:1.5;
+  transition:background .15s;
+}
+.day-cell:hover { background:var(--card2); }
+.day-name  { font-weight:500; color:var(--text); font-size:11px; }
+.day-plat  { font-size:11px; font-weight:500; }
+.day-tema  { font-size:11px; color:var(--muted); }
+.day-tipo  { font-size:10px; color:var(--subtle); }
+.ig  { color:#E1306C; }
+.tt  { color:#69C9D0; }
+.wa  { color:#25D366; }
+.ig-tt { color:var(--amber); font-size:10px; }
+
+/* ── LIVE FORMULA ── */
+.live-step {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:10px 0; border-bottom:1px solid var(--border);
+}
+.live-step:last-child { border-bottom:none; }
+.live-time {
+  font-family:var(--bebas); font-size:13px; letter-spacing:.06em;
+  color:var(--green); width:56px; flex-shrink:0; padding-top:1px;
+}
+.live-label  { font-size:12px; font-weight:500; color:var(--text); margin-bottom:2px; }
+.live-detail { font-size:11px; font-weight:300; color:var(--muted); line-height:1.5; }
+
+/* ── KPI CARDS ── */
+.kpi-row { display:flex; gap:10px; width:100%; }
+.kpi {
+  flex:1; background:var(--card);
+  border:1px solid var(--border); border-radius:3px;
+  padding:12px 14px;
+  display:flex; flex-direction:column; align-items:flex-start;
+}
+.kpi-label { font-size:9px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:5px; }
+.kpi-val   { font-family:var(--bebas); font-size:24px; color:var(--green); line-height:1; }
+.kpi-sub   { font-size:10px; color:var(--subtle); margin-top:2px; }
+
+/* ── CTA BLOCK ── */
+.cta-block {
+  background:var(--gdim); border:1px solid rgba(74,229,74,0.2);
+  border-radius:3px; padding:14px 18px;
+  display:flex; align-items:center; gap:14px;
+}
+.cta-arrow {
+  font-family:var(--bebas); font-size:28px; color:var(--green);
+  flex-shrink:0; line-height:1;
+}
+.cta-label { font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--green); margin-bottom:3px; }
+.cta-text  { font-size:12px; color:var(--muted); line-height:1.5; }
+.cta-text  strong { color:var(--text); font-weight:500; }
+
+/* ── CHECKLIST ── */
+.check-item {
+  display:flex; gap:9px; align-items:flex-start;
+  font-size:12px; color:var(--muted); line-height:1.5;
+  padding:5px 0; border-bottom:1px solid var(--border);
+}
+.check-item:last-child { border-bottom:none; }
+.check-item .arr { color:var(--green); flex-shrink:0; font-size:11px; margin-top:2px; }
+.check-item strong { color:var(--text); font-weight:500; }
+
+/* ── COVER DECOR ── */
+.cover-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(74,229,74,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74,229,74,0.025) 1px, transparent 1px);
+  background-size:56px 56px; pointer-events:none;
+}
+.cover-glow {
+  position:absolute; top:-160px; right:-160px;
+  width:540px; height:540px;
+  background:radial-gradient(circle,rgba(74,229,74,0.055) 0%,transparent 70%);
+  pointer-events:none;
+}
+
+/* ── TIMELINE BAR ── */
+.timeline {
+  display:flex; gap:0; width:100%; margin-bottom:20px;
+}
+.tl-seg {
+  flex:1; height:4px; position:relative;
+}
+.tl-seg .fill { height:100%; }
+.tl-seg .tick {
+  position:absolute; top:10px; left:0;
+  font-size:9px; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--subtle); white-space:nowrap;
+}
+.tl-seg:last-child .tick { left:auto; right:0; }
+
+/* ── STAGGER ── */
+.stagger > * {
+  opacity:0; transform:translateY(8px);
+  transition: opacity .35s, transform .35s;
+}
+.slide.active .stagger > *:nth-child(1) { opacity:1; transform:none; transition-delay:.04s; }
+.slide.active .stagger > *:nth-child(2) { opacity:1; transform:none; transition-delay:.10s; }
+.slide.active .stagger > *:nth-child(3) { opacity:1; transform:none; transition-delay:.16s; }
+.slide.active .stagger > *:nth-child(4) { opacity:1; transform:none; transition-delay:.22s; }
+.slide.active .stagger > *:nth-child(5) { opacity:1; transform:none; transition-delay:.28s; }
+.slide.active .stagger > *:nth-child(6) { opacity:1; transform:none; transition-delay:.34s; }
+.slide.active .stagger > *:nth-child(7) { opacity:1; transform:none; transition-delay:.40s; }
+.slide.active .stagger > *:nth-child(8) { opacity:1; transform:none; transition-delay:.46s; }
+
+/* ── UTIL ── */
+.g2  { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.g3  { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+.w100 { width:100%; }
+.mt8  { margin-top:8px; }
+.mt12 { margin-top:12px; }
+.mt14 { margin-top:14px; }
+.mt18 { margin-top:18px; }
+.divider { width:36px; height:1px; background:var(--border2); margin:16px 0; }
+.slide-content { max-width:980px; width:100%; }
+.hint {
+  position:fixed; bottom:32px; left:50%;
+  transform:translateX(-50%);
+  font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--subtle);
+}
+
+/* week color accents */
+.w1 { color:var(--green); }
+.w2 { color:var(--green); }
+.w3 { color:var(--amber); }
+.w4 { color:var(--amber); }
+.w5 { color:var(--red); }
+.w6 { color:var(--red); }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="logo-fixed">
+  <div class="logo-mark">G</div>
+  <span class="logo-text">GRONE</span>
+</div>
+<div class="slide-index" id="slideIndex">01 / 09</div>
+<div class="nav">
+  <button class="nav-btn" onclick="navigate(-1)">&#8592;</button>
+  <span class="nav-counter" id="navCounter">01 / 09</span>
+  <button class="nav-btn" onclick="navigate(1)">&#8594;</button>
+</div>
+
+<div class="deck" id="deck">
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 1 — COVER
+═══════════════════════════════════════════════ -->
+<div class="slide active" id="s0">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="stagger">
+    <div class="eyebrow">Pre-lanzamiento · La Mente del Trader · @lindag_trader</div>
+    <div class="headline">
+      6 SEMANAS<br>AL <span class="accent">LANZAMIENTO</span>
+    </div>
+    <div class="body-text">
+      Cronograma semana a semana para convertir una comunidad de <strong>600 personas en WhatsApp</strong> y una audiencia fría en TikTok en compradores del Bootcamp <em>La Mente del Trader</em>. Instagram activo como base, TikTok Live como motor de crecimiento.
+    </div>
+    <div class="divider"></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <span style="font-size:10px; padding:3px 10px; border:1px solid rgba(74,229,74,0.25); color:var(--green); border-radius:2px;">S1–S2 · Siembra</span>
+      <span style="font-size:10px; padding:3px 10px; border:1px solid rgba(245,166,35,0.25); color:var(--amber); border-radius:2px;">S3–S4 · Calentamiento</span>
+      <span style="font-size:10px; padding:3px 10px; border:1px solid rgba(255,77,77,0.25); color:var(--red); border-radius:2px;">S5–S6 · Apertura y venta</span>
+    </div>
+    <div class="mt14">
+      <div style="display:flex; gap:14px; flex-wrap:wrap;">
+        <div style="font-size:11px; color:var(--muted);">
+          <span style="color:var(--green); font-weight:500;">600</span> personas WA activa
+        </div>
+        <div style="font-size:11px; color:var(--subtle);">·</div>
+        <div style="font-size:11px; color:var(--muted);">
+          Instagram <span style="color:var(--green); font-weight:500;">activo</span>
+        </div>
+        <div style="font-size:11px; color:var(--subtle);">·</div>
+        <div style="font-size:11px; color:var(--muted);">
+          TikTok <span style="color:var(--amber); font-weight:500;">arrancando desde 0</span>
+        </div>
+        <div style="font-size:11px; color:var(--subtle);">·</div>
+        <div style="font-size:11px; color:var(--muted);">
+          Bootcamp <span style="color:var(--red); font-weight:500;">semana 6</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hint">← → para navegar</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 2 — MAPA GENERAL
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s1">
+  <div class="cover-glow"></div>
+  <div class="slide-content stagger">
+    <div class="eyebrow">00 · Vista general</div>
+    <div class="headline-sm">MAPA DE<br><span class="accent">6 SEMANAS</span></div>
+
+    <!-- timeline bar -->
+    <div class="timeline">
+      <div class="tl-seg"><div class="fill" style="background:var(--green);"></div><span class="tick">S1</span></div>
+      <div class="tl-seg"><div class="fill" style="background:var(--green);"></div><span class="tick">S2</span></div>
+      <div class="tl-seg"><div class="fill" style="background:var(--amber);"></div><span class="tick">S3</span></div>
+      <div class="tl-seg"><div class="fill" style="background:var(--amber);"></div><span class="tick">S4</span></div>
+      <div class="tl-seg"><div class="fill" style="background:var(--red);"></div><span class="tick">S5</span></div>
+      <div class="tl-seg" style="max-width:16.6%;"><div class="fill" style="background:var(--red);"></div><span class="tick" style="right:0;left:auto;">S6 🚀</span></div>
+    </div>
+
+    <div class="g2 w100">
+
+      <!-- LEFT: table of weeks -->
+      <div style="display:flex; flex-direction:column; gap:8px;">
+
+        <div class="card" style="border-left:2px solid var(--green);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="phase-pill phase-seed">Siembra · S1</span>
+            <span style="font-size:10px; color:var(--subtle);">TikTok: 3 lives</span>
+          </div>
+          <div class="card-body"><strong>Lanzar TikTok.</strong> Primeras 3 apariciones en live. Historia de Linda + análisis en vivo. CTA: únete al WA gratuito. IG: 4 piezas de autoridad.</div>
+        </div>
+
+        <div class="card" style="border-left:2px solid var(--green);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="phase-pill phase-seed">Siembra · S2</span>
+            <span style="font-size:10px; color:var(--subtle);">TikTok: 3 lives</span>
+          </div>
+          <div class="card-body"><strong>Construir hábito de live.</strong> Educación SMC en TikTok. Mostrar el lifestyle. IG: contenido disruptivo + reflexiones. WA: activar comunidad.</div>
+        </div>
+
+        <div class="card" style="border-left:2px solid var(--amber);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="phase-pill phase-heat">Calentamiento · S3</span>
+            <span style="font-size:10px; color:var(--subtle);">TikTok: 4 lives</span>
+          </div>
+          <div class="card-body"><strong>Sembrar el problema.</strong> Contenido que activa el dolor de no tener consistencia. Primer anuncio velado del bootcamp. WA: activar confianza.</div>
+        </div>
+
+        <div class="card" style="border-left:2px solid var(--amber);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="phase-pill phase-heat">Calentamiento · S4</span>
+            <span style="font-size:10px; color:var(--subtle);">TikTok: 4 lives</span>
+          </div>
+          <div class="card-body"><strong>Crear anticipación.</strong> "Algo viene" sin revelar precio. Story de un alumno de WA. Live especial: historia completa de Linda. IG: prueba social.</div>
+        </div>
+
+        <div class="card" style="border-left:2px solid var(--red);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="phase-pill phase-fire">Apertura · S5</span>
+            <span style="font-size:10px; color:var(--subtle);">TikTok: 5 lives</span>
+          </div>
+          <div class="card-body"><strong>Revelar y abrir early bird.</strong> Precio early bird por 72h. Meta Ads encendidos. WA: mensaje de lanzamiento. IG: storytelling de oferta.</div>
+        </div>
+
+        <div class="card" style="border-left:2px solid var(--red);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="phase-pill phase-fire">Cierre · S6 🚀</span>
+            <span style="font-size:10px; color:var(--subtle);">TikTok: diario</span>
+          </div>
+          <div class="card-body"><strong>Bootcamp en vivo + cierre.</strong> Lives diarios con urgencia. Precio regular + fecha de cierre. Upsell a Skool y Trader Consciente al finalizar.</div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: KPIs y objetivos -->
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Objetivos de crecimiento</div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:16px;">
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="kpi-label">WA al lanzar</div>
+              <div class="kpi-val">600</div>
+              <div class="kpi-sub">personas hoy</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">WA meta S6</div>
+              <div class="kpi-val">900+</div>
+              <div class="kpi-sub">+50% en 6 semanas</div>
+            </div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="kpi-label">TikTok Lives</div>
+              <div class="kpi-val">22+</div>
+              <div class="kpi-sub">en 6 semanas</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Meta: inscritos</div>
+              <div class="kpi-val">30–50</div>
+              <div class="kpi-sub">bootcamp S6</div>
+            </div>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi">
+              <div class="kpi-label">Revenue mín.</div>
+              <div class="kpi-val">$2.9K</div>
+              <div class="kpi-sub">30 × $97 early bird</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Revenue máx.</div>
+              <div class="kpi-val">$7.3K</div>
+              <div class="kpi-sub">50 × $147 regular</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-green" style="margin-bottom:10px;">
+          <div class="card-title">Regla de oro de las 6 semanas</div>
+          <div class="card-body">El WA ya tiene 600 personas. <strong>El trabajo de las primeras 4 semanas es calentar ese activo</strong>, no conseguir nuevos seguidores. TikTok atrae fríos. El WA convierte.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Stack de canales por fase</div>
+          <div style="display:flex; flex-direction:column; gap:5px; margin-top:4px;">
+            <div style="display:flex; justify-content:space-between; font-size:11px; padding:4px 0; border-bottom:1px solid var(--border);">
+              <span style="color:var(--muted);">S1–S2 · Siembra</span>
+              <span style="color:var(--text); font-weight:500;">IG + TikTok Live (CTA→WA)</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; padding:4px 0; border-bottom:1px solid var(--border);">
+              <span style="color:var(--muted);">S3–S4 · Calentamiento</span>
+              <span style="color:var(--text); font-weight:500;">IG + TikTok Live + WA activo</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:11px; padding:4px 0;">
+              <span style="color:var(--muted);">S5–S6 · Venta</span>
+              <span style="color:var(--text); font-weight:500;">Todo + Meta Ads encendidos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 3 — SEMANAS 1-2: SIEMBRA
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s2">
+  <div class="cover-glow"></div>
+  <div class="slide-content stagger">
+    <div class="eyebrow">01 · Semanas 1–2</div>
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:6px;">
+      <div class="headline-sm" style="margin:0;"><span class="accent">SIEMBRA</span></div>
+      <span class="phase-pill phase-seed" style="margin:0; position:relative; top:4px;">Lanzar TikTok · Construir hábito</span>
+    </div>
+    <div class="body-text mt8" style="margin-bottom:18px;">TikTok Live arranca desde cero. El objetivo no es viral — es consistencia. Instagram sigue su ritmo con piezas de autoridad. El WA recibe su primera activación del mes.</div>
+
+    <div class="g2 w100">
+
+      <div>
+        <!-- weekly calendar S1-S2 -->
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:8px;">Semana 1 — Día a día</div>
+        <div class="day-grid">
+          <div class="day-head">Día</div><div class="day-head">Canal</div>
+          <div class="day-head">Qué publicar / hacer</div><div class="day-head">Formato</div>
+
+          <div class="day-cell day-name">Lunes</div>
+          <div class="day-cell day-plat ig">Instagram</div>
+          <div class="day-cell day-tema">Análisis semanal XAUUSD — "Esto fue lo que moví esta semana"</div>
+          <div class="day-cell day-tipo">Carrusel</div>
+
+          <div class="day-cell day-name">Martes</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema"><strong style="color:var(--green);">PRIMER LIVE.</strong> Historia de Linda: quién soy, qué opero, por qué lo hago desde el camino</div>
+          <div class="day-cell day-tipo">Live 35 min</div>
+
+          <div class="day-cell day-name">Miércoles</div>
+          <div class="day-cell day-plat ig">Instagram</div>
+          <div class="day-cell day-tema">Reflexión personal — "Lo que viajar sola me enseñó del trading"</div>
+          <div class="day-cell day-tipo">Reel</div>
+
+          <div class="day-cell day-name">Jueves</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Análisis XAUUSD en vivo — concepto: por qué el Oro se mueve en esas horas</div>
+          <div class="day-cell day-tipo">Live 35 min</div>
+
+          <div class="day-cell day-name">Viernes</div>
+          <div class="day-cell day-plat ig">Instagram</div>
+          <div class="day-cell day-tema">Recap de semana — resultados reales + journaling emocional</div>
+          <div class="day-cell day-tipo">Stories</div>
+
+          <div class="day-cell day-name">Sábado</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Lifestyle live — operar desde un lugar especial + lección de proceso</div>
+          <div class="day-cell day-tipo">Live 35 min</div>
+
+          <div class="day-cell day-name" style="border-radius:0 0 0 3px;">Domingo</div>
+          <div class="day-cell day-plat ig">Instagram</div>
+          <div class="day-cell day-tema">Contenido disruptivo — "El trading no me dio libertad. Me enseñó a construirla."</div>
+          <div class="day-cell day-tipo" style="border-radius:0 0 3px 0;">Reel</div>
+        </div>
+
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin: 14px 0 8px;">Semana 2 — Variación</div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div class="check-item"><span class="arr">→</span><span>IG Lunes: Carrusel educativo SMC — "Cómo identifico zonas institucionales en Oro"</span></div>
+          <div class="check-item"><span class="arr">→</span><span>TikTok Mar: Live análisis + hook contrario — "Por qué la mayoría pierde en Oro (no es lo que crees)"</span></div>
+          <div class="check-item"><span class="arr">→</span><span>IG Miér: Post de viaje — "Operé esta semana desde [lugar]. Esto pasó en mi cuenta."</span></div>
+          <div class="check-item"><span class="arr">→</span><span>TikTok Jue: Live psicología — "FOMO: el peor enemigo del trader y cómo lo trabajo yo"</span></div>
+          <div class="check-item"><span class="arr">→</span><span>TikTok Sáb: Live lifestyle — operando en moto / montaña / voluntariado</span></div>
+          <div class="check-item"><span class="arr">→</span><span style="color:var(--green);"><strong style="color:var(--green);">WA domingo:</strong> primer mensaje de activación — "¿Qué parte del trading te cuesta más?"</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Fórmula fija de cada TikTok Live</div>
+        <div class="card w100" style="margin-bottom:12px;">
+          <div class="live-step">
+            <span class="live-time">0–3 min</span>
+            <div><div class="live-label">Bienvenida + contexto</div><div class="live-detail">Linda aparece, dice dónde está hoy. Contexto del mercado. Hook de los primeros 10 segundos.</div></div>
+          </div>
+          <div class="live-step">
+            <span class="live-time">3–20 min</span>
+            <div><div class="live-label">Análisis en vivo</div><div class="live-detail">Linda navega gráficos reales. Señala zonas, explica la lógica institucional de XAUUSD.</div></div>
+          </div>
+          <div class="live-step">
+            <span class="live-time">20–28 min</span>
+            <div><div class="live-label">Valor denso</div><div class="live-detail">Mentalidad, hábito o historia personal. Es el gancho emocional que hace que la gente regrese.</div></div>
+          </div>
+          <div class="live-step">
+            <span class="live-time">28–33 min</span>
+            <div><div class="live-label">Q&A del chat</div><div class="live-detail">3–5 preguntas en vivo. Permite la interacción que el algoritmo premia.</div></div>
+          </div>
+          <div class="live-step">
+            <span class="live-time">33–35 min</span>
+            <div><div class="live-label">CTA claro</div><div class="live-detail"><strong style="color:var(--green);">S1–S4:</strong> "Únete al WA gratuito — link en bio." Una sola instrucción.</div></div>
+          </div>
+        </div>
+
+        <div class="cta-block">
+          <div class="cta-arrow">→</div>
+          <div>
+            <div class="cta-label">CTA de S1–S2</div>
+            <div class="cta-text">Todo live termina igual: <strong>"Únete a mi comunidad gratuita de WhatsApp — link en bio."</strong> No se menciona el bootcamp todavía.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 4 — SEMANAS 3-4: CALENTAMIENTO
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s3">
+  <div class="cover-glow"></div>
+  <div class="slide-content stagger">
+    <div class="eyebrow">02 · Semanas 3–4</div>
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:6px;">
+      <div class="headline-sm" style="margin:0;"><span style="color:var(--amber);">CALENTAMIENTO</span></div>
+      <span class="phase-pill phase-heat" style="margin:0; position:relative; top:4px;">Sembrar el problema · Crear anticipación</span>
+    </div>
+    <div class="body-text mt8" style="margin-bottom:18px;">El WA de 600 personas empieza a sentir que algo se acerca. TikTok Live sube frecuencia a 4×/semana. El contenido gira hacia el <em>dolor del trader sin consistencia</em>. La solución se insinúa sin revelar precio.</div>
+
+    <div class="g2 w100">
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:8px;">Semana 3 — Sembrar el problema</div>
+        <div class="day-grid">
+          <div class="day-head">Día</div><div class="day-head">Canal</div>
+          <div class="day-head">Qué publicar / hacer</div><div class="day-head">Formato</div>
+
+          <div class="day-cell day-name">Lunes</div>
+          <div class="day-cell day-plat ig">Instagram</div>
+          <div class="day-cell day-tema">Carrusel — "Por qué el 90% de traders abandona antes de volverse consistente"</div>
+          <div class="day-cell day-tipo">Carrusel</div>
+
+          <div class="day-cell day-name">Martes</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Análisis + "El error que me costó 3 meses de progreso" — historia real</div>
+          <div class="day-cell day-tipo">Live 40 min</div>
+
+          <div class="day-cell day-name">Miércoles</div>
+          <div class="day-cell day-plat wa">WhatsApp</div>
+          <div class="day-cell day-tema"><strong style="color:var(--green);">Activación WA:</strong> "¿Cuál es el mayor obstáculo que te impide ser consistente? Respóndeme aquí." — genera datos + engagement</div>
+          <div class="day-cell day-tipo">Mensaje</div>
+
+          <div class="day-cell day-name">Miércoles</div>
+          <div class="day-cell day-plat ig">Instagram</div>
+          <div class="day-cell day-tema">Reel — "Nadie habla de esto en trading: el ego antes que el análisis"</div>
+          <div class="day-cell day-tipo">Reel</div>
+
+          <div class="day-cell day-name">Jueves</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Live — "¿Por qué operas bien en demo y mal en real?" Psicología + análisis</div>
+          <div class="day-cell day-tipo">Live 40 min</div>
+
+          <div class="day-cell day-name">Viernes</div>
+          <div class="day-cell day-plat ig">Instagram</div>
+          <div class="day-cell day-tema">Post — Recap de semana + primer hint sutil: "Estoy preparando algo para ustedes"</div>
+          <div class="day-cell day-tipo">Stories</div>
+
+          <div class="day-cell day-name">Sábado</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Live — Case study de alguien del WA que mejoró su consistencia</div>
+          <div class="day-cell day-tipo">Live 40 min</div>
+
+          <div class="day-cell day-name" style="border-radius:0 0 0 3px;">Domingo</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Live especial — "Mi historia completa: de empleada a trader viajera"</div>
+          <div class="day-cell day-tipo" style="border-radius:0 0 3px 0;">Live 50 min</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:8px;">Semana 4 — Crear anticipación</div>
+        <div style="display:flex; flex-direction:column; gap:5px; margin-bottom:14px;">
+          <div class="check-item"><span class="arr">→</span><span>IG Lunes: Carrusel prueba social — "Esto dijeron personas de la comunidad este mes"</span></div>
+          <div class="check-item"><span class="arr">→</span><span>TikTok Mar: Live — preview del método del bootcamp sin revelar precio ni nombre</span></div>
+          <div class="check-item"><span class="arr">→</span><span style="color:var(--amber);"><strong style="color:var(--amber);">WA Miér:</strong> "Algo que vengo preparando hace meses llega muy pronto. Quiero que sean los primeros en saberlo." — sin más info</span></div>
+          <div class="check-item"><span class="arr">→</span><span>TikTok Jue: Live — "Los 3 pilares de un trader consistente: técnica, plan y consciencia"</span></div>
+          <div class="check-item"><span class="arr">→</span><span>IG Vie: Reel — snippet del bootcamp: "Día 1 se trata de entender cómo piensa el mercado institucional"</span></div>
+          <div class="check-item"><span class="arr">→</span><span>TikTok Sáb: Live — urgencia suave: "Esta semana comparto algo que cambió cómo opero para siempre"</span></div>
+          <div class="check-item"><span class="arr">→</span><span style="color:var(--amber);"><strong style="color:var(--amber);">WA Dom:</strong> "Ya casi. El lunes siguiente anuncio todo. Estén atentos." — genera expectativa máxima</span></div>
+        </div>
+
+        <div class="cta-block" style="margin-bottom:10px;">
+          <div class="cta-arrow">→</div>
+          <div>
+            <div class="cta-label">CTA de S3–S4</div>
+            <div class="cta-text"><strong>S3:</strong> "Únete al WA y cuéntame tu mayor obstáculo."<br><strong>S4:</strong> "Mantente atento al WA — el lunes de la S5 anuncio todo."</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Mensaje clave del WA — S3 miércoles</div>
+          <div class="card-body" style="font-style:italic; color:var(--text); font-size:12px; line-height:1.7;">"Hola a todos. Llevo semanas trabajando en algo para ustedes y quiero entender qué les cuesta más del trading. ¿Es la técnica, el manejo emocional, la consistencia, o algo más? Respóndanme aquí. Lo que me digan define lo que estoy preparando."</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 5 — SEMANA 5: APERTURA EARLY BIRD
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s4">
+  <div class="cover-glow"></div>
+  <div class="slide-content stagger">
+    <div class="eyebrow">03 · Semana 5</div>
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:6px;">
+      <div class="headline-sm" style="margin:0;"><span style="color:var(--red);">APERTURA</span></div>
+      <span class="phase-pill phase-fire" style="margin:0; position:relative; top:4px;">Early Bird 72h · Meta Ads ON · WA convierte</span>
+    </div>
+    <div class="body-text mt8" style="margin-bottom:18px;">El lunes de esta semana se revela todo. Precio early bird por exactamente <strong>72 horas</strong>. Los 600 de WA son la audiencia más caliente. TikTok Live diario. Meta Ads se encienden el lunes.</div>
+
+    <div class="g2 w100">
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:8px;">Semana 5 — Día a día</div>
+        <div class="day-grid">
+          <div class="day-head">Día</div><div class="day-head">Canal</div>
+          <div class="day-head">Qué publicar / hacer</div><div class="day-head">Formato</div>
+
+          <div class="day-cell day-name" style="border-left:2px solid var(--red);">Lunes 🔥</div>
+          <div class="day-cell day-plat wa" style="font-weight:600;">WA + IG + TT</div>
+          <div class="day-cell day-tema"><strong style="color:var(--red);">DÍA DE ANUNCIO.</strong> WA: mensaje largo de lanzamiento. IG: post + stories con precio. TikTok: live 60 min con CTA directo. Meta Ads: encender.</div>
+          <div class="day-cell day-tipo">Todo</div>
+
+          <div class="day-cell day-name">Martes</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Live — "Por qué creé este bootcamp y qué van a aprender en 3 días" — detallar contenido día a día</div>
+          <div class="day-cell day-tipo">Live 45 min</div>
+
+          <div class="day-cell day-name">Martes</div>
+          <div class="day-cell day-plat ig">Instagram</div>
+          <div class="day-cell day-tema">Reel — "Esto es La Mente del Trader: 3 días, 3 transformaciones"</div>
+          <div class="day-cell day-tipo">Reel</div>
+
+          <div class="day-cell day-name" style="border-left:2px solid var(--red);">Miér ⏰</div>
+          <div class="day-cell day-plat wa">WhatsApp</div>
+          <div class="day-cell day-tema"><strong style="color:var(--red);">CIERRE EARLY BIRD.</strong> "Quedan 12 horas para el precio especial. Después sube a $147." — urgencia real.</div>
+          <div class="day-cell day-tipo">Mensaje</div>
+
+          <div class="day-cell day-name">Jueves</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Live — "Alguien ya se inscribió y me escribió esto" — leer testimonio en vivo. Precio regular ya.</div>
+          <div class="day-cell day-tipo">Live 40 min</div>
+
+          <div class="day-cell day-name">Viernes</div>
+          <div class="day-cell day-plat ig">Instagram</div>
+          <div class="day-cell day-tema">Carrusel — "Qué aprenderás en los 3 días del bootcamp" — detallar día a día con valor real</div>
+          <div class="day-cell day-tipo">Carrusel</div>
+
+          <div class="day-cell day-name">Sábado</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Live — análisis XAUUSD + "el Día 1 del bootcamp empieza así de profundo"</div>
+          <div class="day-cell day-tipo">Live 40 min</div>
+
+          <div class="day-cell day-name" style="border-radius:0 0 0 3px;">Domingo</div>
+          <div class="day-cell day-plat wa">WhatsApp</div>
+          <div class="day-cell day-tema">Recordatorio amable: "El bootcamp empieza el lunes. ¿Ya tienes tu lugar?"</div>
+          <div class="day-cell day-tipo" style="border-radius:0 0 3px 0;">Mensaje</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Mensaje de lanzamiento WA — Lunes S5</div>
+        <div class="card" style="margin-bottom:12px;">
+          <div class="card-body" style="font-style:italic; font-size:12px; color:var(--text); line-height:1.8;">
+            "Hola comunidad. Llegó el día que les anticipé. 🌿<br><br>
+            Creé el <strong>Bootcamp La Mente del Trader</strong> — 3 días en vivo donde vamos a trabajar la parte técnica, el plan de trading y el trabajo interno que nadie más enseña.<br><br>
+            <strong>Día 1:</strong> Cómo piensa el mercado institucional<br>
+            <strong>Día 2:</strong> Tu plan de trading real<br>
+            <strong>Día 3:</strong> La consciencia del trader<br><br>
+            Precio early bird solo por 72h: <strong>$97</strong><br>
+            Después sube a $147.<br><br>
+            Link de inscripción en bio y aquí 👇"
+          </div>
+        </div>
+
+        <div class="card-green" style="margin-bottom:10px;">
+          <div class="card-title">Meta Ads — configuración S5</div>
+          <div class="card-body">
+            <strong>Objetivo:</strong> Click-to-WhatsApp<br>
+            <strong>Audiencia:</strong> Trading, inversión, libertad financiera, 22–40 años, LATAM<br>
+            <strong>Copy:</strong> Hook de lifestyle + dolor del trader sin consistencia → CTA al WA<br>
+            <strong>Budget:</strong> $5–10/día · Escalar si CPL &lt; $3
+          </div>
+        </div>
+
+        <div class="cta-block">
+          <div class="cta-arrow">→</div>
+          <div>
+            <div class="cta-label">CTA de S5 — cambio total</div>
+            <div class="cta-text">Desde el lunes, todos los lives y posts terminan igual: <strong>"El bootcamp La Mente del Trader abre hoy — link en bio."</strong></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 6 — SEMANA 6: BOOTCAMP + CIERRE
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s5">
+  <div class="cover-glow"></div>
+  <div class="slide-content stagger">
+    <div class="eyebrow">04 · Semana 6</div>
+    <div style="display:flex; align-items:center; gap:14px; margin-bottom:6px;">
+      <div class="headline-sm" style="margin:0;"><span style="color:var(--red);">BOOTCAMP</span> <span class="accent">+</span> <span style="color:var(--red);">CIERRE</span></div>
+      <span class="phase-pill phase-fire" style="margin:0; position:relative; top:4px;">🚀 Lanzamiento en vivo</span>
+    </div>
+    <div class="body-text mt8" style="margin-bottom:18px;">El bootcamp ocurre <strong>dentro del WA grupal</strong> de pago. Lives diarios de TikTok con urgencia real. Al finalizar el Día 3: oferta directa a Skool y a Trader Consciente para los más comprometidos.</div>
+
+    <div class="g2 w100">
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:8px;">Semana 6 — Día a día</div>
+        <div class="day-grid">
+          <div class="day-head">Día</div><div class="day-head">Canal</div>
+          <div class="day-head">Qué hacer</div><div class="day-head">Tipo</div>
+
+          <div class="day-cell day-name" style="border-left:2px solid var(--red);">Lunes</div>
+          <div class="day-cell day-plat" style="color:var(--red); font-weight:600;">WA Bootcamp</div>
+          <div class="day-cell day-tema"><strong style="color:var(--green);">DÍA 1 — CÓMO PIENSA EL MERCADO.</strong> Clase en vivo al WA grupal de pago. 60 min técnico + 45 min análisis en vivo.</div>
+          <div class="day-cell day-tipo">Clase 105 min</div>
+
+          <div class="day-cell day-name">Lunes</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Live previo al Día 1 — urgencia: "El bootcamp arranca hoy. Última oportunidad de unirse."</div>
+          <div class="day-cell day-tipo">Live 30 min</div>
+
+          <div class="day-cell day-name" style="border-left:2px solid var(--red);">Martes</div>
+          <div class="day-cell day-plat" style="color:var(--red); font-weight:600;">WA Bootcamp</div>
+          <div class="day-cell day-tema"><strong style="color:var(--green);">DÍA 2 — EL TRADER: TU PLAN.</strong> Plan de trading real + gestión de riesgo 1%. Plantilla de Linda. 60+45 min.</div>
+          <div class="day-cell day-tipo">Clase 105 min</div>
+
+          <div class="day-cell day-name">Martes</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Live — "Ayer fue el Día 1 y esto dijeron los participantes" — compartir reacciones anónimas</div>
+          <div class="day-cell day-tipo">Live 35 min</div>
+
+          <div class="day-cell day-name" style="border-left:2px solid var(--red);">Miércoles</div>
+          <div class="day-cell day-plat" style="color:var(--red); font-weight:600;">WA Bootcamp</div>
+          <div class="day-cell day-tema"><strong style="color:var(--green);">DÍA 3 — LA CONSCIENCIA.</strong> El 90% de errores no es técnico. Hábitos. Diario de sesión. Historia de Linda. Apertura Trader Consciente.</div>
+          <div class="day-cell day-tipo">Clase + Upsell</div>
+
+          <div class="day-cell day-name">Jueves</div>
+          <div class="day-cell day-plat ig">Instagram</div>
+          <div class="day-cell day-tema">Post post-bootcamp — "Esto pasó en los 3 días" — prueba social en caliente</div>
+          <div class="day-cell day-tipo">Carrusel</div>
+
+          <div class="day-cell day-name">Jueves</div>
+          <div class="day-cell day-plat tt">TikTok Live</div>
+          <div class="day-cell day-tema">Live — replay de los mejores momentos del bootcamp + apertura Skool</div>
+          <div class="day-cell day-tipo">Live 40 min</div>
+
+          <div class="day-cell day-name">Viernes</div>
+          <div class="day-cell day-plat wa">WhatsApp</div>
+          <div class="day-cell day-tema">Mensaje cierre — "El bootcamp terminó. Para los que quieren continuar, aquí las 2 opciones." — Skool + Trader Consciente</div>
+          <div class="day-cell day-tipo">Mensaje</div>
+
+          <div class="day-cell day-name" style="border-radius:0 0 0 3px;">Sáb–Dom</div>
+          <div class="day-cell day-plat ig">IG + TT</div>
+          <div class="day-cell day-tema">Testimonios post-bootcamp + apertura para siguiente cohorte. Descanso y análisis de resultados.</div>
+          <div class="day-cell day-tipo" style="border-radius:0 0 3px 0;">Orgánico</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Upsell al finalizar el Día 3</div>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;">
+          <div class="card" style="border-left:2px solid var(--blue);">
+            <div class="card-title" style="color:var(--blue);">Opción A — Skool $37–47/mes</div>
+            <div class="card-body">Para quienes quieren continuar en comunidad. Acceso a señales, foros, análisis semanales y grabaciones del bootcamp. Precio especial solo en las 48h post-bootcamp.</div>
+          </div>
+          <div class="card" style="border-left:2px solid var(--purple);">
+            <div class="card-title" style="color:var(--purple);">Opción B — Trader Consciente $880</div>
+            <div class="card-body">Para los más comprometidos. Programa de 3 meses, máx. 10 personas. Acompañamiento 1:1 de Linda. Solo para quienes completaron el bootcamp. Cupos limitados.</div>
+          </div>
+        </div>
+
+        <div class="card-green" style="margin-bottom:10px;">
+          <div class="card-title">Qué medir al terminar S6</div>
+          <div style="display:flex; flex-direction:column; gap:4px; margin-top:6px;">
+            <div style="font-size:11px; color:var(--muted); display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid var(--border);">
+              <span>Inscritos al bootcamp</span><span style="color:var(--text); font-weight:500;">Meta: 30–50</span>
+            </div>
+            <div style="font-size:11px; color:var(--muted); display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid var(--border);">
+              <span>Tasa de completación del bootcamp</span><span style="color:var(--text); font-weight:500;">Meta: +70%</span>
+            </div>
+            <div style="font-size:11px; color:var(--muted); display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px solid var(--border);">
+              <span>Conversión a Skool</span><span style="color:var(--text); font-weight:500;">Meta: 20–30%</span>
+            </div>
+            <div style="font-size:11px; color:var(--muted); display:flex; justify-content:space-between; padding:3px 0;">
+              <span>Conversión a Trader Consciente</span><span style="color:var(--text); font-weight:500;">Meta: 3–6 personas</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-block">
+          <div class="cta-arrow">→</div>
+          <div>
+            <div class="cta-label">El principio final</div>
+            <div class="cta-text">El bootcamp no es el destino. Es el <strong>mejor vendedor de Trader Consciente</strong> que Linda puede tener. El Día 3 es la venta más natural del ecosistema.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 7 — FÓRMULA DE CONTENIDO IG
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s6">
+  <div class="cover-glow"></div>
+  <div class="slide-content stagger">
+    <div class="eyebrow">05 · Instagram — base activa</div>
+    <div class="headline-sm">FÓRMULA<br><span class="accent">INSTAGRAM</span></div>
+    <div class="body-text mt8" style="margin-bottom:20px;">Instagram ya está activo. El trabajo es mantener el ritmo, orientar el contenido a los clusters del pre-lanzamiento y convertir cada pieza en una puerta de entrada al WA.</div>
+
+    <div class="g3 w100">
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Pilares por fase</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <div class="card" style="padding:12px 14px;">
+            <div class="card-title" style="color:var(--green);">S1–S2 · Siembra</div>
+            <div class="card-body" style="font-size:11px;">Autoridad técnica. Lifestyle en viaje. Primeras reflexiones de proceso. Todo construye al "¿quién es Linda?"</div>
+          </div>
+          <div class="card" style="padding:12px 14px;">
+            <div class="card-title" style="color:var(--amber);">S3–S4 · Calentamiento</div>
+            <div class="card-body" style="font-size:11px;">Dolor del trader sin consistencia. Prueba social (casos del WA). Insinuaciones del bootcamp sin revelar precio.</div>
+          </div>
+          <div class="card" style="padding:12px 14px;">
+            <div class="card-title" style="color:var(--red);">S5–S6 · Venta</div>
+            <div class="card-body" style="font-size:11px;">Contenido de oferta: qué es, qué aprenden, para quién es. Urgencia. Testimonios post-bootcamp.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">5 tipos de piezas que rota</div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div class="check-item"><span class="arr" style="color:var(--green);">01</span><span><strong style="color:var(--text);">Técnica educativa</strong> — análisis real, SMC explicado, lógica institucional</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--blue);">02</span><span><strong style="color:var(--text);">Lifestyle en viaje</strong> — el contexto geográfico como prueba de la propuesta</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--purple);">03</span><span><strong style="color:var(--text);">Reflexión personal</strong> — proceso interno, emociones, crecimiento espiritual</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--amber);">04</span><span><strong style="color:var(--text);">Disruptivo</strong> — romper creencias del mercado, perspectivas contrarias</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--red);">05</span><span><strong style="color:var(--text);">Prueba social</strong> — resultados, mensajes de comunidad, antes/después</span></div>
+        </div>
+
+        <div class="card-green" style="margin-top:12px; padding:12px 14px;">
+          <div class="card-title">Regla del lifestyle</div>
+          <div class="card-body" style="font-size:11px;">El contexto de viaje aparece <strong>mínimo 2 veces por semana</strong> en IG. Es el diferenciador visual que ningún otro trader educador tiene. No se produce — se captura en el momento.</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Template de reel educativo</div>
+        <div class="card" style="padding:12px 14px;">
+          <div class="live-step" style="padding:7px 0;">
+            <span class="live-time" style="font-size:12px; width:50px;">0–3s</span>
+            <div><div class="live-label" style="font-size:11px;">Hook visual</div><div class="live-detail">Linda en movimiento — en un lugar, operando o viajando. El primer frame decide todo.</div></div>
+          </div>
+          <div class="live-step" style="padding:7px 0;">
+            <span class="live-time" style="font-size:12px; width:50px;">3–20s</span>
+            <div><div class="live-label" style="font-size:11px;">Problema o insight</div><div class="live-detail">Una idea clara, directa. Sin relleno. Primera persona.</div></div>
+          </div>
+          <div class="live-step" style="padding:7px 0;">
+            <span class="live-time" style="font-size:12px; width:50px;">20–35s</span>
+            <div><div class="live-label" style="font-size:11px;">Desarrollo</div><div class="live-detail">Profundizar con ejemplo real o técnica aplicada.</div></div>
+          </div>
+          <div class="live-step" style="padding:7px 0; border-bottom:none;">
+            <span class="live-time" style="font-size:12px; width:50px;">35–40s</span>
+            <div><div class="live-label" style="font-size:11px;">CTA simple</div><div class="live-detail">"El link del WA gratuito está en mi bio." Una instrucción.</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 8 — ACTIVACIÓN DEL WA
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s7">
+  <div class="cover-glow"></div>
+  <div class="slide-content stagger">
+    <div class="eyebrow">06 · WhatsApp — el activo más valioso</div>
+    <div class="headline-sm"><span class="accent">600 PERSONAS.</span><br>PLAN DE ACTIVACIÓN</div>
+    <div class="body-text mt8" style="margin-bottom:18px;">El WA ya existe y tiene vida propia. El trabajo de las 6 semanas no es ignorarlo — es <strong>calentarlo de forma progresiva</strong> para que el lunes de S5 el anuncio llegue a personas que ya confían, ya esperan y ya tienen deseo.</div>
+
+    <div class="g2 w100">
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Mensajes estratégicos — 6 semanas</div>
+        <div style="display:flex; flex-direction:column; gap:7px;">
+
+          <div style="padding:10px 14px; border:1px solid var(--border); border-left:2px solid var(--green); border-radius:2px;">
+            <div style="font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--green); margin-bottom:4px;">S1 · Domingo</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.5;">Bienvenida de nueva etapa. "Este mes voy a hacer algo diferente aquí. Estén atentos." Genera intriga sin comprometer nada.</div>
+          </div>
+
+          <div style="padding:10px 14px; border:1px solid var(--border); border-left:2px solid var(--green); border-radius:2px;">
+            <div style="font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--green); margin-bottom:4px;">S2 · Miércoles</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.5;">Contenido de valor puro. Análisis o reflexión exclusiva que no publicó en redes. "Esto solo lo comparto aquí."</div>
+          </div>
+
+          <div style="padding:10px 14px; border:1px solid var(--border); border-left:2px solid var(--amber); border-radius:2px;">
+            <div style="font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px;">S3 · Miércoles</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.5;">Pregunta de investigación. "¿Cuál es tu mayor obstáculo en trading ahora mismo?" Usa las respuestas para personalizar el pitch de S5.</div>
+          </div>
+
+          <div style="padding:10px 14px; border:1px solid var(--border); border-left:2px solid var(--amber); border-radius:2px;">
+            <div style="font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px;">S4 · Miércoles</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.5;">Primer hint concreto. "Llevo semanas preparando algo solo para ustedes. El lunes que viene lo anuncio todo."</div>
+          </div>
+
+          <div style="padding:10px 14px; border:1px solid var(--border); border-left:2px solid var(--amber); border-radius:2px;">
+            <div style="font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); margin-bottom:4px;">S4 · Domingo</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.5;">"Mañana a las 10am anuncio todo. Si tienes que decirle algo a alguien, hazlo ahora." — máxima anticipación.</div>
+          </div>
+
+          <div style="padding:10px 14px; border:1px solid rgba(255,77,77,0.25); border-left:2px solid var(--red); border-radius:2px; background:rgba(255,77,77,0.04);">
+            <div style="font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--red); margin-bottom:4px;">S5 · Lunes — LANZAMIENTO</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.5;">Mensaje completo de lanzamiento. Precio, fechas, link. 72h de early bird. Todo en un solo mensaje claro y estructurado.</div>
+          </div>
+
+          <div style="padding:10px 14px; border:1px solid rgba(255,77,77,0.25); border-left:2px solid var(--red); border-radius:2px;">
+            <div style="font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--red); margin-bottom:4px;">S5 · Miércoles — CIERRE EARLY BIRD</div>
+            <div style="font-size:12px; color:var(--muted); line-height:1.5;">"Quedan 12 horas para el precio de $97. Después sube a $147 y se mantiene hasta el lanzamiento." Urgencia real, no artificial.</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--subtle); margin-bottom:10px;">Reglas del WA durante el pre-lanzamiento</div>
+        <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:16px;">
+          <div class="check-item"><span class="arr">→</span><span><strong>Máximo 2 mensajes por semana</strong> en S1–S4. Si se satura, la gente silencia el grupo antes del lanzamiento.</span></div>
+          <div class="check-item"><span class="arr">→</span><span><strong>Al menos 1 mensaje de puro valor</strong> por semana — análisis, reflexión, o algo exclusivo del WA. No todo puede ser relacionado con la venta.</span></div>
+          <div class="check-item"><span class="arr">→</span><span><strong>La pregunta de S3</strong> es crítica. Las respuestas revelan qué palabras y dolores usar en el pitch de S5. Leer todo.</span></div>
+          <div class="check-item"><span class="arr">→</span><span><strong>En S5–S6</strong> se puede subir a 3–4 mensajes/semana. La gente ya espera comunicación frecuente del bootcamp.</span></div>
+          <div class="check-item"><span class="arr">→</span><span><strong>Nunca mentir sobre el precio o urgencia.</strong> Si el early bird cierra el miércoles, cierra. La credibilidad es el activo más valioso del WA.</span></div>
+        </div>
+
+        <div class="kpi-row" style="margin-bottom:10px;">
+          <div class="kpi">
+            <div class="kpi-label">Meta nuevos al WA</div>
+            <div class="kpi-val">300+</div>
+            <div class="kpi-sub">vía TikTok S1–S4</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Tasa conv. WA→bootcamp</div>
+            <div class="kpi-val">4–8%</div>
+            <div class="kpi-sub">de ~900 personas</div>
+          </div>
+        </div>
+
+        <div class="card-green">
+          <div class="card-title">El principio central</div>
+          <div class="card-body">TikTok llena el WA de personas nuevas. IG construye la autoridad. <strong>El WA convierte.</strong> En las 6 semanas, estos tres canales trabajan juntos con un propósito único: llenar el bootcamp.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 9 — RESUMEN EJECUTIVO
+═══════════════════════════════════════════════ -->
+<div class="slide" id="s8">
+  <div class="cover-grid"></div>
+  <div class="cover-glow"></div>
+  <div class="slide-content stagger">
+    <div class="eyebrow">Resumen ejecutivo</div>
+    <div class="headline">
+      EL PLAN<br>EN <span class="accent">UNA HOJA</span>
+    </div>
+
+    <div class="g3 w100">
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--green); margin-bottom:10px;">S1–S2 · Siembra</div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div class="check-item"><span class="arr">→</span><span>Lanzar TikTok Live con fórmula fija (3×/semana)</span></div>
+          <div class="check-item"><span class="arr">→</span><span>CTA único: "Únete al WA gratuito"</span></div>
+          <div class="check-item"><span class="arr">→</span><span>IG: 4 piezas/semana — autoridad + lifestyle</span></div>
+          <div class="check-item"><span class="arr">→</span><span>WA: activación suave — "algo viene"</span></div>
+          <div class="check-item"><span class="arr">→</span><span>Meta: off todavía — dejar que el orgánico valide</span></div>
+        </div>
+        <div class="card" style="margin-top:10px; padding:10px 14px;">
+          <div class="card-title">Objetivo S1–S2</div>
+          <div class="card-body" style="font-size:11px;">+100 nuevos en WA. TikTok con 6 lives completos. Linda cómoda en la fórmula de live.</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--amber); margin-bottom:10px;">S3–S4 · Calentamiento</div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div class="check-item"><span class="arr" style="color:var(--amber);">→</span><span>TikTok Live sube a 4×/semana</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--amber);">→</span><span>Contenido gira al dolor del trader</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--amber);">→</span><span>WA S3: pregunta de investigación clave</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--amber);">→</span><span>WA S4: anticipación máxima "el lunes llega"</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--amber);">→</span><span>IG: prueba social + preview sin precio</span></div>
+        </div>
+        <div class="card" style="margin-top:10px; padding:10px 14px;">
+          <div class="card-title">Objetivo S3–S4</div>
+          <div class="card-body" style="font-size:11px;">+200 nuevos en WA (total ~800–900). Comunidad activa y expectante. Datos de objeciones del WA.</div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--red); margin-bottom:10px;">S5–S6 · Apertura + Bootcamp</div>
+        <div style="display:flex; flex-direction:column; gap:5px;">
+          <div class="check-item"><span class="arr" style="color:var(--red);">→</span><span>Lunes S5: anuncio total en todos los canales</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--red);">→</span><span>Early bird 72h → $97. Luego $147.</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--red);">→</span><span>Meta Ads encendidos desde S5 lunes</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--red);">→</span><span>Bootcamp S6: 3 clases en WA de pago</span></div>
+          <div class="check-item"><span class="arr" style="color:var(--red);">→</span><span>Upsell al final del Día 3: Skool + TC</span></div>
+        </div>
+        <div class="card" style="margin-top:10px; padding:10px 14px;">
+          <div class="card-title">Objetivo S5–S6</div>
+          <div class="card-body" style="font-size:11px;">30–50 inscritos. $2.9K–$7.3K revenue. 3–6 conversiones a Trader Consciente ($2.6K–$5.3K adicionales).</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider" style="margin-top:16px;"></div>
+
+    <div style="display:flex; gap:14px; flex-wrap:wrap;">
+      <div style="font-size:11px; color:var(--muted);">Total lives TikTok: <span style="color:var(--green); font-weight:500;">22+</span></div>
+      <div style="font-size:11px; color:var(--subtle);">·</div>
+      <div style="font-size:11px; color:var(--muted);">Piezas IG: <span style="color:var(--green); font-weight:500;">24+</span></div>
+      <div style="font-size:11px; color:var(--subtle);">·</div>
+      <div style="font-size:11px; color:var(--muted);">Mensajes WA: <span style="color:var(--green); font-weight:500;">9 estratégicos</span></div>
+      <div style="font-size:11px; color:var(--subtle);">·</div>
+      <div style="font-size:11px; color:var(--muted);">Meta Ads: <span style="color:var(--green); font-weight:500;">desde S5</span></div>
+      <div style="font-size:11px; color:var(--subtle);">·</div>
+      <div style="font-size:11px; color:var(--muted);">Revenue meta: <span style="color:var(--green); font-weight:500;">$5K–$12K</span></div>
+    </div>
+
+    <div style="position:absolute; bottom:40px; right:72px; text-align:right;">
+      <div style="font-size:10px; color:var(--subtle); margin-bottom:3px;">Producido por</div>
+      <div style="display:flex; align-items:center; gap:8px; justify-content:flex-end;">
+        <div style="width:20px;height:20px;background:var(--green);display:flex;align-items:center;justify-content:center;font-family:var(--bebas);font-size:12px;color:var(--black);">G</div>
+        <span style="font-family:var(--bebas);font-size:14px;letter-spacing:.1em;color:var(--muted);">GRONE</span>
+      </div>
+      <div style="font-size:9px; color:var(--subtle); margin-top:2px;">We produce. You grow.</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+
+  function navigate(dir) {
+    const next = current + dir;
+    if (next < 0 || next >= total) return;
+    slides[current].classList.remove('active');
+    slides[current].classList.add('exit');
+    setTimeout(() => slides[current].classList.remove('exit'), 480);
+    current = next;
+    slides[current].classList.add('active');
+    updateUI();
+  }
+
+  function updateUI() {
+    const label = String(current + 1).padStart(2,'0') + ' / ' + String(total).padStart(2,'0');
+    document.getElementById('navCounter').textContent = label;
+    document.getElementById('slideIndex').textContent = label;
+    document.getElementById('progress').style.width = ((current + 1) / total * 100) + '%';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   navigate(-1);
+  });
+
+  updateUI();
+</script>
+</body>
+</html>
